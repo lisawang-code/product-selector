@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>海尔曼太通 - 产品选型助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">🔧 海尔曼太通</div>
+                <div class="header-title">
+                    <h1>产品选型助手</h1>
+                    <p class="subtitle">快速匹配最佳线束管理方案</p>
+                </div>
+            </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">4559</div>
+                        <div class="stat-label">产品型号</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">11</div>
+                        <div class="stat-label">产品类别</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">13</div>
+                        <div class="stat-label">材料类型</div>
+                    </div>
+                </div>
+        </header>
+
+        <!-- 主布局 -->
+        <div class="main-layout">
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <!-- 快速参数筛选 -->
+                <section class="filter-section">
+                    <label class="section-title">⚙️ 参数筛选</label>
+                    
+                    <div id="filterPanel" class="filter-panel">
+                        <!-- 产品类型 -->
+                        <div class="filter-group">
+                            <label class="filter-label">产品类型 (11类)</label>
+                            <div class="filter-options" id="productType">
+                                <button class="filter-chip" data-value="1-piece">1-Piece Fixing Ties</button>
+                                <button class="filter-chip" data-value="2-piece">2-Piece Fixing Ties</button>
+                                <button class="filter-chip" data-value="ats-clip">ATS Clips</button>
+                                <button class="filter-chip" data-value="channels-andbrackets">Channels & Brackets</button>
+                                <button class="filter-chip" data-value="clip">Clips</button>
+                                <button class="filter-chip" data-value="metal-clip">Metal Clips</button>
+                                <button class="filter-chip" data-value="protection-parts">Protection Parts</button>
+                                <button class="filter-chip" data-value="pv-parts">PV Parts</button>
+                                <button class="filter-chip" data-value="sst">SST Products</button>
+                                <button class="filter-chip" data-value="tool-parts">Tool Parts</button>
+                                <button class="filter-chip" data-value="wiring-ducts-and-accessories">Wiring Ducts</button>
+                            </div>
+                        </div>
+
+                        <!-- 捆绑直径 -->
+                        <div class="filter-group">
+                            <label class="filter-label">最大捆径 (mm)</label>
+                            <div class="range-inputs">
+                                <input type="number" id="diameterMin" placeholder="最小" class="range-input">
+                                <span class="range-separator">-</span>
+                                <input type="number" id="diameterMax" placeholder="最大" class="range-input">
+                            </div>
+                        </div>
+
+                        <!-- 拉力 -->
+                        <div class="filter-group">
+                            <label class="filter-label">拉力 (N)</label>
+                            <select id="tensileStrength" class="select-input">
+                                <option value="">不限</option>
+                                <option value="50">≥ 50N</option>
+                                <option value="100">≥ 100N</option>
+                                <option value="200">≥ 200N</option>
+                                <option value="500">≥ 500N</option>
+                                <option value="1000">≥ 1000N</option>
+                            </select>
+                        </div>
+
+                        <!-- 材料 -->
+                        <div class="filter-group">
+                            <label class="filter-label">材料</label>
+                            <div class="filter-options" id="material">
+                                <button class="filter-chip" data-value="PA66">PA66</button>
+                                <button class="filter-chip" data-value="PA66HS">PA66HS</button>
+                                <button class="filter-chip" data-value="PA66HIRHS">PA66HIRHS</button>
+                                <button class="filter-chip" data-value="PA66W">PA66W</button>
+                                <button class="filter-chip" data-value="PA46">PA46</button>
+                                <button class="filter-chip" data-value="PA6">PA6</button>
+                                <button class="filter-chip" data-value="PP">PP</button>
+                                <button class="filter-chip" data-value="PET">PET</button>
+                                <button class="filter-chip" data-value="POM">POM</button>
+                                <button class="filter-chip" data-value="PC/ABS">PC/ABS</button>
+                                <button class="filter-chip" data-value="SS304">SS304</button>
+                                <button class="filter-chip" data-value="SS316">SS316</button>
+                                <button class="filter-chip" data-value="PVC">PVC</button>
+                            </div>
+                        </div>
+
+                        <button id="searchBtn" class="btn-primary btn-full">
+                            <span class="btn-icon">🔍</span>
+                            搜索匹配产品
+                        </button>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- 主内容区 -->
+            <main class="main-content">
+                <!-- 自然语言输入区 -->
+                <section class="input-section">
+                    <label class="section-title">📝 描述您的需求</label>
+                    <textarea 
+                        id="naturalInput" 
+                        class="natural-input" 
+                        placeholder="例如：客户需要用于汽车发动机舱的扎带，耐温125度以上，捆绑直径10-20mm，需要承受50N拉力..."
+                        rows="3"
+                    ></textarea>
+                    <div class="quick-filters">
+                        <span class="quick-filter" data-text="1-Piece Fixing Ties">1-Piece Fixing Ties</span>
+                        <span class="quick-filter" data-text="2-Piece Fixing Ties">2-Piece Fixing Ties</span>
+                        <span class="quick-filter" data-text="ATS Clips">ATS Clips</span>
+                        <span class="quick-filter" data-text="Channels & Brackets">Channels & Brackets</span>
+                        <span class="quick-filter" data-text="Clips">Clips</span>
+                        <span class="quick-filter" data-text="Metal Clips">Metal Clips</span>
+                        <span class="quick-filter" data-text="Protection Parts">Protection Parts</span>
+                        <span class="quick-filter" data-text="PV Parts">PV Parts</span>
+                        <span class="quick-filter" data-text="SST Products">SST Products</span>
+                        <span class="quick-filter" data-text="Tool Parts">Tool Parts</span>
+                        <span class="quick-filter" data-text="Wiring Ducts">Wiring Ducts</span>
+                    </div>
+                    <div class="input-actions">
+                        <button id="analyzeBtn" class="btn-primary">
+                            <span class="btn-icon">🔍</span>
+                            智能分析需求
+                        </button>
+                        <button id="clearBtn" class="btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            清空条件
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 推荐结果 -->
+                <section class="results-section" id="resultsSection">
+                    <div class="section-header">
+                        <label class="section-title">📦 推荐产品</label>
+                        <span id="resultCount" class="result-count"></span>
+                    </div>
+                    <div id="resultsList" class="results-list">
+                        <!-- 产品卡片将在这里动态生成 -->
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- 产品详情弹窗 -->
+        <div id="productModal" class="modal">
+            <div class="modal-content" id="modalContent">
+                <div class="modal-header">
+                    <h2 id="modalTitle">产品详情</h2>
+                    <div class="modal-actions">
+                        <button class="modal-zoom-btn" id="modalZoomOut" title="缩小">−</button>
+                        <button class="modal-zoom-btn" id="modalZoomIn" title="放大">+</button>
+                        <button class="modal-close" id="modalClose">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- 详情内容 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品对比弹窗 -->
+        <div id="compareModal" class="modal compare-modal">
+            <div class="modal-content compare-content">
+                <div class="modal-header">
+                    <h2>产品对比 <span class="compare-subtitle">(最多4个)</span></h2>
+                    <div class="modal-actions">
+                        <button class="btn-secondary btn-sm" id="clearCompare">
+                            <span class="btn-icon">🗑️</span> 清空
+                        </button>
+                        <button class="modal-close" id="compareModalClose">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body" id="compareModalBody">
+                    <!-- 对比内容 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 浮动对比按钮 -->
+        <button id="compareBtn" class="compare-floating-btn" style="display: none;">
+            <span class="compare-icon">📊</span>
+            <span class="compare-text">对比</span>
+            <span class="compare-count" id="compareCount">0</span>
+        </button>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
